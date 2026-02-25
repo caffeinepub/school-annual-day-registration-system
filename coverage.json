@@ -1,0 +1,50 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T08:49:10.125Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Rewrite `frontend/src/providers/AuthProvider.tsx` so the `login` function performs only strict string equality (===) comparisons against the hardcoded credentials: username 'admin' + password 'admin123' → role 'admin', username 'staff' + password 'staff123' → role 'staff'. Remove every transformation applied to the input before comparison (toLowerCase, trim, encodeURIComponent, hash, or any other mutation). On a valid match, immediately set the authenticated session state and navigate to the attendance page without throwing or returning an error. On an invalid match, set a clear error message such as 'Invalid username or password'.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/providers/AuthProvider.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/providers/AuthProvider.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Rewrite `frontend/src/hooks/useAuth.ts` so the exported `validateCredentials(username: string, password: string)` helper uses only strict string equality (===) with no transformations. It must return `{ role: 'admin', username: 'admin' }` for admin credentials and `{ role: 'staff', username: 'staff' }` for staff credentials, and return `null` for any non-matching pair. Ensure the `useAuth` hook's `login` function calls this helper and correctly propagates the result to the auth context without swallowing or transforming the return value.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useAuth.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useAuth.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/hooks/useAuth.ts",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/providers/AuthProvider.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 11,
+  "summary": "Full-stack School Annual Day Event Registration and Attendance Management System. Node.js/Express backend, MySQL database, HTML/CSS/JS frontend. Features: role-based auth (admin + registration team), student database with CSV import, attendance marking with timestamp and duplicate prevention, parent registration linked to students, admin dashboard with stats and CSV export, reports page with class/section filtering. Optional: QR code check-in, live attendance counter, multiple user roles.",
+  "architectural_notes": [
+    "Stack: Node.js + Express backend, MySQL database, HTML/CSS/JS frontend (no framework)",
+    "Two user roles: 'admin' (full dashboard + reports) and 'staff' (registration team - search + mark attendance + parent registration)",
+    "Student table pre-populated; CSV import endpoint for bulk student upload",
+    "Attendance records include student_id, status (present/absent), and check-in timestamp; unique constraint prevents duplicates",
+    "Parent registration stored in separate table linked by student_id (one-to-one per event)",
+    "Provide complete SQL schema file, setup instructions, and sample dummy data"
+  ],
+  "known_issues": [
+    "App hits complexity limit during build causing 'Something went wrong' error on load",
+    "Login with hardcoded credentials (admin/admin123, staff/staff123) fails with 'Invalid username or password' despite correct input"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-a-role-based-authentication-system-with-two-roles-admin-and-staff-registration-team-store-user-credentials-in-the-backend-admin-has-full-access-staff-can-only-search-students-mark-attendance-and-register-parents-provide-hardcoded-or-seeded-default-accounts-for-both-roles",
+      "title": "Implement a role-based authentication system with two roles: 'admin' and 'staff' (registration team). Store user credentials in the backend. Admin has full access; staff can only search students, mark attendance, and register parents. Provide hardcoded or seeded default accounts for both roles.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-attendance-marking-page-for-staff-and-admin-include-a-search-bar-that-filters-students-by-name-studentid-class-or-roll-number-display-matching-students-in-a-list-with-their-current-attendance-status-allow-marking-each-student-as-present-or-absent-when-a-student-is-marked-present-automatically-open-a-parent-registration-modal-form-pre-filled-with-the-student-s-name-for-staff-to-complete-parent-details",
+      "title": "Build an Attendance Marking page for staff and admin. Include a search bar that filters students by name, studentId, class, or roll number. Display matching students in a list with their current attendance status. Allow marking each student as Present or Absent. When a student is marked Present, automatically open a Parent Registration modal/form pre-filled with the student's name for staff to complete parent details.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-student-database-management-page-admin-only-that-lists-all-students-with-their-details-supports-search-filter-and-provides-a-csv-upload-button-to-bulk-import-students-show-success-error-feedback-after-import",
+      "title": "Build a Student Database management page (admin only) that lists all students with their details, supports search/filter, and provides a CSV upload button to bulk import students. Show success/error feedback after import.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-admin-dashboard-page-displaying-the-following-live-statistics-total-students-total-present-total-absent-attendance-percentage-and-total-parents-registered-include-an-export-attendance-report-as-csv-button-that-downloads-a-csv-of-all-student-attendance-records-including-parent-registration-info-where-available",
+      "title": "Build an Admin Dashboard page displaying the following live statistics: total students, total present, total absent, attendance percentage, and total parents registered. Include an 'Export Attendance Report as CSV' button that downloads a CSV of all student attendance records including parent registration info where available.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-reports-page-admin-only-that-displays-the-full-attendance-list-and-allows-filtering-by-class-and-section-using-dropdown-selectors-include-a-download-report-button-that-exports-the-currently-filtered-view-as-a-csv-file",
+      "title": "Build a Reports page (admin only) that displays the full attendance list and allows filtering by class and section using dropdown selectors. Include a 'Download Report' button that exports the currently filtered view as a CSV file.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-school-appropriate-visual-theme-across-the-entire-application-use-a-warm-and-professional-color-palette-with-clear-typography-card-based-layouts-and-a-responsive-design-that-works-well-on-both-desktop-and-mobile-screens-include-a-consistent-top-navigation-bar-with-role-aware-menu-items",
+      "title": "Apply a clean, school-appropriate visual theme across the entire application. Use a warm and professional color palette with clear typography, card-based layouts, and a responsive design that works well on both desktop and mobile screens. Include a consistent top navigation bar with role-aware menu items.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rebuild-the-frontend-as-a-clean-minimal-react-typescript-application-with-the-following-pages-login-staff-admin-credential-based-login-form-attendance-marking-search-by-name-id-class-roll-mark-present-absent-auto-open-parent-registration-modal-on-mark-present-student-database-admin-only-searchable-table-csv-upload-for-bulk-import-with-success-error-feedback-admin-dashboard-live-stats-cards-export-csv-button-and-reports-filter-by-class-section-download-csv-use-the-existing-warm-school-appropriate-theme-keep-each-page-component-simple-and-avoid-deeply-nested-component-trees-to-stay-within-build-complexity-limits",
+      "title": "Rebuild the frontend as a clean, minimal React + TypeScript application with the following pages: Login (staff/admin credential-based login form), Attendance Marking (search by name/ID/class/roll, mark present/absent, auto-open Parent Registration modal on mark-present), Student Database (admin only, searchable table, CSV upload for bulk import with success/error feedback), Admin Dashboard (live stats cards, Export CSV button), and Reports (filter by class/section, Download CSV). Use the existing warm school-appropriate theme. Keep each page component simple and avoid deeply nested component trees to stay within build complexity limits.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-internet-identity-authentication-with-a-simple-username-password-login-form-that-authenticates-against-hardcoded-backend-credentials-admin-and-staff-accounts-remove-all-internet-identity-provider-dependencies-from-the-login-flow-store-the-logged-in-session-state-in-react-context-or-local-state",
+      "title": "Replace Internet Identity authentication with a simple username/password login form that authenticates against hardcoded backend credentials (admin and staff accounts). Remove all Internet Identity provider dependencies from the login flow. Store the logged-in session state in React context or local state.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-credential-validation-logic-in-the-frontend-auth-so-that-logging-in-with-username-admin-and-password-admin123-or-staff-staff123-succeeds-without-error-the-validatecredentials-function-in-frontend-src-hooks-useauth-ts-and-or-the-authprovider-in-frontend-src-providers-authprovider-tsx-must-correctly-compare-the-submitted-username-and-password-against-the-hardcoded-values-and-return-the-correct-role-without-false-negatives",
+      "title": "Fix the credential validation logic in the frontend auth so that logging in with username 'admin' and password 'admin123' (or 'staff' / 'staff123') succeeds without error. The `validateCredentials` function in `frontend/src/hooks/useAuth.ts` and/or the `AuthProvider` in `frontend/src/providers/AuthProvider.tsx` must correctly compare the submitted username and password against the hardcoded values and return the correct role without false negatives.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-the-credential-validation-logic-in-both-frontend-src-hooks-useauth-ts-and-frontend-src-providers-authprovider-tsx-so-that-submitting-username-admin-with-password-admin123-succeeds-and-returns-the-admin-role-and-username-staff-with-password-staff123-succeeds-and-returns-the-staff-role-the-comparison-must-use-strict-string-equality-against-the-hardcoded-values-no-hashing-no-async-calls-no-trimming-side-effects-remove-any-transformation-e-g-tolowercase-trim-encode-that-could-cause-a-false-mismatch-the-login-function-must-set-the-authenticated-session-state-immediately-upon-a-valid-match-and-must-not-throw-or-return-an-error-for-correct-credentials",
+      "title": "Rewrite the credential validation logic in both `frontend/src/hooks/useAuth.ts` and `frontend/src/providers/AuthProvider.tsx` so that submitting username 'admin' with password 'admin123' succeeds and returns the 'admin' role, and username 'staff' with password 'staff123' succeeds and returns the 'staff' role. The comparison must use strict string equality (===) against the hardcoded values — no hashing, no async calls, no trimming side-effects. Remove any transformation (e.g. toLowerCase, trim, encode) that could cause a false mismatch. The `login` function must set the authenticated session state immediately upon a valid match and must NOT throw or return an error for correct credentials.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-providers-authprovider-tsx-so-the-login-function-performs-only-strict-string-equality-comparisons-against-the-hardcoded-credentials-username-admin-password-admin123-role-admin-username-staff-password-staff123-role-staff-remove-every-transformation-applied-to-the-input-before-comparison-tolowercase-trim-encodeuricomponent-hash-or-any-other-mutation-on-a-valid-match-immediately-set-the-authenticated-session-state-and-navigate-to-the-attendance-page-without-throwing-or-returning-an-error-on-an-invalid-match-set-a-clear-error-message-such-as-invalid-username-or-password",
+      "title": "Rewrite `frontend/src/providers/AuthProvider.tsx` so the `login` function performs only strict string equality (===) comparisons against the hardcoded credentials: username 'admin' + password 'admin123' → role 'admin', username 'staff' + password 'staff123' → role 'staff'. Remove every transformation applied to the input before comparison (toLowerCase, trim, encodeURIComponent, hash, or any other mutation). On a valid match, immediately set the authenticated session state and navigate to the attendance page without throwing or returning an error. On an invalid match, set a clear error message such as 'Invalid username or password'.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rewrite-frontend-src-hooks-useauth-ts-so-the-exported-validatecredentials-username-string-password-string-helper-uses-only-strict-string-equality-with-no-transformations-it-must-return-role-admin-username-admin-for-admin-credentials-and-role-staff-username-staff-for-staff-credentials-and-return-null-for-any-non-matching-pair-ensure-the-useauth-hook-s-login-function-calls-this-helper-and-correctly-propagates-the-result-to-the-auth-context-without-swallowing-or-transforming-the-return-value",
+      "title": "Rewrite `frontend/src/hooks/useAuth.ts` so the exported `validateCredentials(username: string, password: string)` helper uses only strict string equality (===) with no transformations. It must return `{ role: 'admin', username: 'admin' }` for admin credentials and `{ role: 'staff', username: 'staff' }` for staff credentials, and return `null` for any non-matching pair. Ensure the `useAuth` hook's `login` function calls this helper and correctly propagates the result to the auth context without swallowing or transforming the return value.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Role-based authentication: registration team login and admin login with dashboard access",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Student database with fields (ID, name, class, section, roll number, contact) and CSV import",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Attendance system: search by name/ID/class/roll, mark present/absent, auto timestamp, prevent duplicates",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Parent registration form triggered on student marked present: name, phone, relationship, guest count, linked to student ID",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Admin dashboard: total students, present, absent, attendance %, total parents registered, CSV export",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Reports page: filter by class/section, download report as CSV",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Optional: QR code scanning for student check-in",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Optional: Live attendance counter",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Create a Student data model in the backend with fields: studentId (unique), fullName, class, section, rollNumber, and contactNumber. Provide CRUD operations and a bulk import endpoint that accepts CSV file uploads to populate the student database. Seed the system with at least 20 sample student records across different classes and sections.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement an Attendance data model linked to studentId with fields: status (present/absent), checkInTimestamp (auto-set on marking), and eventDate. Expose backend endpoints to mark a student present or absent, preventing duplicate attendance entries for the same student on the same event date.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Implement a Parent Registration data model linked to studentId with fields: parentName, phoneNumber, relationship, numberOfGuests. Expose backend endpoints to create and retrieve parent records. A student may have at most one parent registration entry per event.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Rebuild the entire backend in a single optimized Motoko actor that includes: role-based user authentication (admin and staff roles with hardcoded seed accounts), student data model (studentId, fullName, class, section, rollNumber, contactNumber) with CRUD and bulk import, attendance data model (studentId, status, checkInTimestamp, eventDate) with duplicate prevention, parent registration data model (parentId, studentId, parentName, phoneNumber, relationship, numberOfGuests), and dashboard stats query. Seed at least 20 sample students across different classes and sections. Keep the actor lean by avoiding unnecessary abstractions.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "School Annual Day Registration System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

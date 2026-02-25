@@ -1,0 +1,43 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix login credential validation — remove all transformations causing false mismatch",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Rewrite AuthProvider.tsx login function to perform strict string equality checks against hardcoded credentials without any transformations, set authenticated session state on valid match, and display clear error message on invalid match",
+      "acceptanceCriteria": [
+        "Entering username 'admin' and password 'admin123' in the login form succeeds with no error and redirects to the attendance/dashboard page.",
+        "Entering username 'staff' and password 'staff123' in the login form succeeds with no error and redirects to the attendance page.",
+        "Entering an incorrect username or password displays the error message 'Invalid username or password' without crashing.",
+        "No toLowerCase, trim, encode, hash, or async transformation is applied to the submitted username or password before the equality check.",
+        "Session state (role + username) is persisted to sessionStorage immediately upon a successful login so a page refresh retains the session."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/providers/AuthProvider.tsx",
+          "operation": "modify",
+          "description": "Rewrite the login function to use strict string equality (===) comparisons against hardcoded credentials: username 'admin' with password 'admin123' returns role 'admin', username 'staff' with password 'staff123' returns role 'staff'. Remove all transformations (toLowerCase, trim, encodeURIComponent, hash, or any mutation) applied to username or password before comparison. On a valid match, immediately set authenticated session state (role + username) in both React state and sessionStorage, then navigate to the attendance page. On an invalid match, set error state to 'Invalid username or password' without throwing or crashing. Ensure the session persists across page refreshes by reading from sessionStorage on provider mount."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Rewrite useAuth.ts validateCredentials helper to use strict string equality with no transformations and ensure the login function correctly propagates the result to auth context",
+      "acceptanceCriteria": [
+        "`validateCredentials('admin', 'admin123')` returns `{ role: 'admin', username: 'admin' }`.",
+        "`validateCredentials('staff', 'staff123')` returns `{ role: 'staff', username: 'staff' }`.",
+        "`validateCredentials('admin', 'wrong')` returns `null`.",
+        "No string transformation (trim, toLowerCase, etc.) is applied to either argument inside `validateCredentials`.",
+        "The `login` function in `useAuth` sets auth state immediately when `validateCredentials` returns a non-null result."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "modify",
+          "description": "Rewrite the validateCredentials(username: string, password: string) helper to use only strict string equality (===) with no transformations. It must return { role: 'admin', username: 'admin' } when username === 'admin' and password === 'admin123', return { role: 'staff', username: 'staff' } when username === 'staff' and password === 'staff123', and return null for any other combination. Ensure no toLowerCase, trim, encode, or any other transformation is applied to the username or password arguments. Verify that the useAuth hook's login function calls this helper and correctly propagates the non-null result to the auth context state without swallowing, transforming, or delaying the return value."
+        }
+      ]
+    }
+  ]
+}

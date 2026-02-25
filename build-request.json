@@ -1,0 +1,63 @@
+{
+  "kind": "build_request",
+  "title": "Fix login credential validation — remove all transformations causing false mismatch",
+  "projectName": "School Annual Day",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Rewrite `frontend/src/providers/AuthProvider.tsx` so the `login` function performs only strict string equality (===) comparisons against the hardcoded credentials: username 'admin' + password 'admin123' → role 'admin', username 'staff' + password 'staff123' → role 'staff'. Remove every transformation applied to the input before comparison (toLowerCase, trim, encodeURIComponent, hash, or any other mutation). On a valid match, immediately set the authenticated session state and navigate to the attendance page without throwing or returning an error. On an invalid match, set a clear error message such as 'Invalid username or password'.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the login is showing error"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Entering username 'admin' and password 'admin123' in the login form succeeds with no error and redirects to the attendance/dashboard page.",
+        "Entering username 'staff' and password 'staff123' in the login form succeeds with no error and redirects to the attendance page.",
+        "Entering an incorrect username or password displays the error message 'Invalid username or password' without crashing.",
+        "No toLowerCase, trim, encode, hash, or async transformation is applied to the submitted username or password before the equality check.",
+        "Session state (role + username) is persisted to sessionStorage immediately upon a successful login so a page refresh retains the session."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Rewrite `frontend/src/hooks/useAuth.ts` so the exported `validateCredentials(username: string, password: string)` helper uses only strict string equality (===) with no transformations. It must return `{ role: 'admin', username: 'admin' }` for admin credentials and `{ role: 'staff', username: 'staff' }` for staff credentials, and return `null` for any non-matching pair. Ensure the `useAuth` hook's `login` function calls this helper and correctly propagates the result to the auth context without swallowing or transforming the return value.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "the login is showing error"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`validateCredentials('admin', 'admin123')` returns `{ role: 'admin', username: 'admin' }`.",
+        "`validateCredentials('staff', 'staff123')` returns `{ role: 'staff', username: 'staff' }`.",
+        "`validateCredentials('admin', 'wrong')` returns `null`.",
+        "No string transformation (trim, toLowerCase, etc.) is applied to either argument inside `validateCredentials`.",
+        "The `login` function in `useAuth` sets auth state immediately when `validateCredentials` returns a non-null result."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any file under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui.",
+    "Do not introduce hashing, async credential calls, or external auth services.",
+    "Credentials must remain hardcoded as plain string literals: admin/admin123 and staff/staff123."
+  ],
+  "nonGoals": [
+    "Adding new user accounts or a user management UI.",
+    "Changing the backend authentication logic.",
+    "Modifying any page other than the login flow files (AuthProvider.tsx, useAuth.ts, LoginPage.tsx if necessary).",
+    "Implementing password reset or account recovery."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

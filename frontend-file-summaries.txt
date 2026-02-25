@@ -1,0 +1,22 @@
+{
+  "frontend/src/index.css": "Global styles with warm school OKLCH color palette (forest green primary, gold secondary), Playfair Display/Inter fonts, and success/warning utility classes.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with OKLCH color tokens, Playfair Display/Inter font families, custom border radii, card shadow, and fade-in animation.",
+  "frontend/src/hooks/useQueries.ts": "All React Query hooks for backend interactions (students, attendance, parent registration, dashboard, export, bulk import) with proper cache invalidation; Internet Identity profile hooks removed.",
+  "frontend/src/utils/csvExport.ts": "CSV generation utilities for full attendance export and filtered export with student details; uses Variant_present_absent enum for status checks.",
+  "frontend/src/lib/utils.ts": "Utility helpers including Tailwind class merging (cn), today's date getter (YYYY-MM-DD), and Indian locale date formatter.",
+  "frontend/src/components/NavigationBar.tsx": "Sticky navigation bar with role-aware links (admin sees all pages, staff sees attendance only), user dropdown, and session-based logout.",
+  "frontend/src/components/Layout.tsx": "Authenticated page shell with NavigationBar, main content Outlet, and footer with caffeine.ai attribution.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog shown on first login to collect the user's display name, using the saveCallerUserProfile mutation.",
+  "frontend/src/components/ParentRegistrationModal.tsx": "Dialog for registering parent/guardian details linked to a student after marking present, with success state and form validation.",
+  "frontend/src/components/StudentCard.tsx": "Student card showing attendance status with Present/Absent buttons and a parent registration trigger button for present students.",
+  "frontend/src/pages/LoginPage.tsx": "Username/password login form that passes credentials directly to login() with no transformations (no trim/toLowerCase), shows error message on invalid credentials, uses window.location.replace for post-login redirect, and includes demo credentials hint and show/hide password toggle.",
+  "frontend/src/pages/AttendanceMarkingPage.tsx": "Attendance marking page with real-time search/filter, student card grid, and live present/absent/total counters.",
+  "frontend/src/pages/DashboardPage.tsx": "Admin dashboard with live stat cards (total, present, absent, parents), attendance progress bar, and CSV export button.",
+  "frontend/src/pages/StudentDatabasePage.tsx": "Admin student database page with CSV upload (wired to bulkImportStudents), searchable table, delete functionality, and import status feedback.",
+  "frontend/src/pages/ReportsPage.tsx": "Admin reports page with class/section filters, attendance records table with student details, and filtered CSV download.",
+  "frontend/src/pages/NotFoundPage.tsx": "404 not-found page with school branding and a home navigation button.",
+  "frontend/src/App.tsx": "TanStack Router setup with credential-based auth guards; admin-only routes protected by AdminGuard component using session auth context.",
+  "frontend/src/hooks/useAuth.ts": "Auth context definition with types, the useAuth hook, and validateCredentials helper using strict string equality (===) against hardcoded admin/admin123 and staff/staff123 with no transformations applied.",
+  "frontend/src/providers/AuthProvider.tsx": "React context provider managing session-based auth state via sessionStorage; persists session on login (sessionStorage write before state update), passes credentials directly to validateCredentials without any transformation.",
+  "frontend/src/main.tsx": "App entry point mounting QueryClientProvider and AuthProvider around the App component; Internet Identity provider removed."
+}

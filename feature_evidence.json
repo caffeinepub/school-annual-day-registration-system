@@ -1,0 +1,45 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-rewrite-frontend-src-providers-authprovider-tsx-so-the-login-function-performs-only-strict-string-equality-comparisons-against-the-hardcoded-credentials-username-admin-password-admin123-role-admin-username-staff-password-staff123-role-staff-remove-every-transformation-applied-to-the-input-before-comparison-tolowercase-trim-encodeuricomponent-hash-or-any-other-mutation-on-a-valid-match-immediately-set-the-authenticated-session-state-and-navigate-to-the-attendance-page-without-throwing-or-returning-an-error-on-an-invalid-match-set-a-clear-error-message-such-as-invalid-username-or-password",
+      "featureTitle": "Rewrite `frontend/src/providers/AuthProvider.tsx` so the `login` function performs only strict string equality (===) comparisons against the hardcoded credentials: username 'admin' + password 'admin123' → role 'admin', username 'staff' + password 'staff123' → role 'staff'. Remove every transformation applied to the input before comparison (toLowerCase, trim, encodeURIComponent, hash, or any other mutation). On a valid match, immediately set the authenticated session state and navigate to the attendance page without throwing or returning an error. On an invalid match, set a clear error message such as 'Invalid username or password'.",
+      "files": [
+        "frontend/src/providers/AuthProvider.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-rewrite-frontend-src-hooks-useauth-ts-so-the-exported-validatecredentials-username-string-password-string-helper-uses-only-strict-string-equality-with-no-transformations-it-must-return-role-admin-username-admin-for-admin-credentials-and-role-staff-username-staff-for-staff-credentials-and-return-null-for-any-non-matching-pair-ensure-the-useauth-hook-s-login-function-calls-this-helper-and-correctly-propagates-the-result-to-the-auth-context-without-swallowing-or-transforming-the-return-value",
+      "featureTitle": "Rewrite `frontend/src/hooks/useAuth.ts` so the exported `validateCredentials(username: string, password: string)` helper uses only strict string equality (===) with no transformations. It must return `{ role: 'admin', username: 'admin' }` for admin credentials and `{ role: 'staff', username: 'staff' }` for staff credentials, and return `null` for any non-matching pair. Ensure the `useAuth` hook's `login` function calls this helper and correctly propagates the result to the auth context without swallowing or transforming the return value.",
+      "files": [
+        "frontend/src/hooks/useAuth.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

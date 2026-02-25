@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm school-appropriate palette */
+    --background: oklch(0.98 0.01 85);
+    --foreground: oklch(0.18 0.02 60);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.18 0.02 60);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.18 0.02 60);
+
+    /* Deep forest green primary */
+    --primary: oklch(0.38 0.1 155);
+    --primary-foreground: oklch(0.98 0.01 85);
+
+    /* Warm gold secondary */
+    --secondary: oklch(0.72 0.14 75);
+    --secondary-foreground: oklch(0.18 0.02 60);
+
+    --muted: oklch(0.94 0.02 80);
+    --muted-foreground: oklch(0.52 0.04 70);
+
+    --accent: oklch(0.92 0.04 80);
+    --accent-foreground: oklch(0.18 0.02 60);
+
+    --destructive: oklch(0.55 0.2 25);
+    --destructive-foreground: oklch(0.98 0.01 85);
+
+    --border: oklch(0.88 0.02 80);
+    --input: oklch(0.88 0.02 80);
+    --ring: oklch(0.38 0.1 155);
+
+    --success: oklch(0.52 0.15 155);
+    --success-foreground: oklch(0.98 0.01 85);
+
+    --warning: oklch(0.72 0.14 75);
+    --warning-foreground: oklch(0.18 0.02 60);
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: oklch(0.14 0.02 60);
+    --foreground: oklch(0.94 0.01 85);
+
+    --card: oklch(0.18 0.02 60);
+    --card-foreground: oklch(0.94 0.01 85);
+
+    --popover: oklch(0.18 0.02 60);
+    --popover-foreground: oklch(0.94 0.01 85);
+
+    --primary: oklch(0.62 0.12 155);
+    --primary-foreground: oklch(0.14 0.02 60);
+
+    --secondary: oklch(0.62 0.12 75);
+    --secondary-foreground: oklch(0.14 0.02 60);
+
+    --muted: oklch(0.24 0.02 60);
+    --muted-foreground: oklch(0.64 0.04 70);
+
+    --accent: oklch(0.24 0.02 60);
+    --accent-foreground: oklch(0.94 0.01 85);
+
+    --destructive: oklch(0.62 0.2 25);
+    --destructive-foreground: oklch(0.98 0.01 85);
+
+    --border: oklch(0.28 0.02 60);
+    --input: oklch(0.28 0.02 60);
+    --ring: oklch(0.62 0.12 155);
+
+    --success: oklch(0.62 0.15 155);
+    --success-foreground: oklch(0.14 0.02 60);
+
+    --warning: oklch(0.72 0.14 75);
+    --warning-foreground: oklch(0.14 0.02 60);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-success {
+    color: oklch(var(--success) / 1);
+  }
+  .bg-success {
+    background-color: oklch(var(--success) / 1);
+  }
+  .text-success-foreground {
+    color: oklch(var(--success-foreground) / 1);
+  }
+  .bg-success\/10 {
+    background-color: oklch(var(--success) / 0.1);
+  }
+  .border-success\/30 {
+    border-color: oklch(var(--success) / 0.3);
+  }
+  .border-success\/50 {
+    border-color: oklch(var(--success) / 0.5);
+  }
+  .hover\:bg-success\/90:hover {
+    background-color: oklch(var(--success) / 0.9);
+  }
+  .hover\:bg-success\/10:hover {
+    background-color: oklch(var(--success) / 0.1);
+  }
+}
